@@ -1,5 +1,5 @@
 [project]
-name = "geospatial-analytics-and-inference"
+name = "geospatial-analytics-and-ai"
 version = "0.1.0"
 description = "AI-powered geospatial platform analyzing multi-temporal satellite imagery to detect urban expansion, farmland loss, and coastal erosion in Egypt. Features generative future land-cover forecasting and an interactive AI agent for dynamic map control, what-if simulations, and socio-economic impact analysis."
 readme = "README.md"
@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-geospatial-analytics-and-inference = "geospatial_analytics_and_inference:main"
+geospatial-analytics-and-ai = "geospatial_analytics_and_ai:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
