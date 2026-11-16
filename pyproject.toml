@@ -7,7 +7,9 @@ authors = [
     { name = "Ahmed Madeh Noah", email = "ahmed.madeh.noah@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "earthengine-api>=1.7.52",
+]
 
 [project.scripts]
 geospatial-analytics-and-ai = "geospatial_analytics_and_ai:main"
