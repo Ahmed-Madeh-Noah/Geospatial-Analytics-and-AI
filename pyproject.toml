@@ -7,7 +7,11 @@ authors = [
     { name = "Ahmed Madeh Noah", email = "ahmed.madeh.noah@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.0.0",
+    "pillow>=11.0.0",
+    "torch>=2.6.0",
+]
 
 [project.scripts]
 geospatial-analytics-and-ai = "geospatial_analytics_and_ai:main"
@@ -21,4 +25,15 @@ dev = [
     "earthengine-api>=1.7.52",
     "geemap>=0.39.0",
     "ipykernel>=7.4.0",
+    "pytest>=8.0.0",
 ]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

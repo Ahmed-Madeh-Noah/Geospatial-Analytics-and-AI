@@ -233,3 +233,5 @@ __marimo__/
 # Backup files
 *.bak
 *.backup
+# Dataset Files
+*.tif
