@@ -219,6 +219,20 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+
+
+
+# Prototype - Large files
+*.tif
+*.TIF
+*.tiff
+*.TIFF
+*.pth
+*.pt
+
+# Backup files
+*.bak
+*.backup
 # Dataset Files
 *.tif
 
