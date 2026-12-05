@@ -126,3 +126,75 @@ Run the test suite with:
 ```powershell
 uv run pytest
 ```
+## Training Configuration
+
+The final model was trained using the following configuration:
+
+| Parameter | Value |
+| :--- | :--- |
+| Model Architecture | TimeConditionedCRNNStarter |
+| Number of Classes | 5 |
+| Input Channels | 5 |
+| Sequence Length | 6 |
+| Prediction Horizon | 1 |
+| Patch Size | 256 |
+| Batch Size | 2 |
+| Number of Workers | 0 |
+| Hidden Channels | 32 |
+| Optimizer | AdamW |
+| Learning Rate | 0.001 |
+| Loss Function | Weighted Cross Entropy |
+| Class Weight Strategy | sqrt_inverse |
+
+Class weights were calculated using the training dataset to address class imbalance.
+
+## Final Test Results
+
+The model was evaluated on the full test dataset using `test_loader`.
+A confusion matrix was accumulated across all test batches and used to calculate
+accuracy, Intersection over Union (IoU), precision, recall, F1-score, and specificity.
+
+### Overall Performance
+
+| Metric | Value |
+| :--- | ---: |
+| Accuracy | 95.07% |
+| Macro Precision | 79.40% |
+| Macro Recall | 75.86% |
+| Macro F1-score | 74.97% |
+| Weighted Precision | 95.13% |
+| Weighted Recall | 95.07% |
+| Weighted F1-score | 95.06% |
+| Balanced Accuracy | 75.86% |
+| Mean IoU | 70.45% |
+
+### Class-wise Performance
+
+| Class | Precision (%) | Recall (%) | F1-score (%) | IoU (%) | Specificity (%) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Water | 88.97 | 97.11 | 92.86 | 86.68 | 98.87 |
+| Vegetation | 97.72 | 95.99 | 96.85 | 93.89 | 94.90 |
+| Built | 87.42 | 90.32 | 88.85 | 79.93 | 97.53 |
+| Bare | 95.48 | 95.47 | 95.47 | 91.34 | 99.72 |
+| Snow and Ice | 27.40 | 0.42 | 0.84 | 0.42 | 100.00 |
+
+### Results Analysis
+
+The model achieved 95.07% overall accuracy and 70.45% Mean IoU.
+
+Vegetation achieved the highest IoU (93.89%), followed by Bare (91.34%),
+Water (86.68%), and Built (79.93%).
+
+Snow and Ice showed very low recall (0.42%) and IoU (0.42%), indicating
+difficulty identifying this minority class. This is consistent with its
+very small support compared with the other land-cover classes.
+
+### Evaluation Outputs
+
+The evaluation process generated the following CSV files:
+
+- `final_test_results.csv`
+- `classification_metrics.csv`
+- `overall_metrics.csv`
+
+These files contain the final test metrics and class-wise evaluation results.
